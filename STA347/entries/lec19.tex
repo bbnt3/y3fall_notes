@@ -1,0 +1,180 @@
+% !TeX root = ../main.tex
+
+\newlecture[Stationarity and Discrete Time Markov Chains]
+
+\subsection{Section 8.2 Stationary}
+
+\begin{definition}[Strong Stationary][8.2.1]
+    A stochastic process $\left\{X_t, t \in T\right\}$ is said to be strictly (strongly) stationary if the joint distribution functions of the families of r.v.'s
+    \[(X_{t_1+h}, X_{t_2+h}, \dots, X_{t_n+h})\]
+    share the same distribution with
+    \[(X_{t_1}, X_{t_2}, \dots, X_{t_n})\]
+    for all $t_1, \dots, t_n$ and $h > 0$. We write it as
+    \[(X_{t_1+h}, X_{t_2+h}, \dots, X_{t_n+h}) \overset{d}{=} (X_{t_1}, X_{t_2}, \dots, X_{t_n})\]
+    The notation ``$\overset{d}{=}$'' means ``sharing the same distribution'':
+    \begin{align*}
+        &P(a_1 < X_{t_1+h} < b_1, a_2 < X_{t_2+h} < b_2, \dots, a_n < X_{t_n+h} < b_n)\\
+        = \ &P(a_1 < X_{t_1} < b_1, a_2 < X_{t_2} < b_2, \dots, a_n < X_{t_n} < b_n)
+    \end{align*}
+    for any arbitrary $a_1, \dots, a_n$ and $b_1, \dots, b_n$.
+\end{definition}
+Comment:
+\begin{enumerate}
+    \item We call this ``time-shift invariant''.
+    \item The joint \underline{distributions} are the same:
+    \[(X_{t_1}, X_{t_2}, \dots, X_{t_n}) \;\Downarrow\; (X_{t_1{\color{red!70!black}+h}}, X_{t_2{\color{red!70!black}+h}}, \dots, X_{t_n{\color{red!70!black}+h}})\]
+    \item Think of a one-dimensional case:
+    \begin{center}
+    \begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+        \foreach \i in {0,1,2} \node[draw, circle, inner sep=2pt] (x\i) at (1.6*\i,0) {$X_{\i}$};
+        \node at (4.6,0) {$\cdots$};
+        \draw[->, bend right=40] (x0) to (x1);
+        \draw[->, bend right=40] (x1) to (x2);
+        \node[anchor=west] at (5.5,0.3) {$X_0 \mapsto X_1$ \quad 1 unit shift};
+        \node[anchor=west] at (5.5,-0.3) {$X_1 \mapsto X_2$ \quad 1 unit shift};
+    \end{tikzpicture}
+    \end{center}
+\end{enumerate}
+Strong stationary implies the marginal distributions of all r.v.'s in $\left\{X_t, t \in T\right\}$ are the same.
+
+\begin{definition}[Weak Stationary][8.2.2]
+    A stochastic process $\left\{X_t, t \in T\right\}$ is said to be wide sense / weak / covariance stationary if
+    \begin{enumerate}
+        \item $E(X_t) = \mu$ for all $t$.
+        \item The second moment exists and $\Cov(X_t, X_{t+h})$ only depends on $h$ for any $t$.
+    \end{enumerate}
+\end{definition}
+Comment: covariance stationary means
+\[\Cov(X_1, X_2) = \Cov(X_2, X_3) = \Cov(X_{100}, X_{101})\]
+\[\Cov(X_1, X_5) = \Cov(X_{999}, X_{1004})\]
+
+\heading{Relationships between the two stationaries:}
+\begin{enumerate}
+    \item Strong stationary $+$ 2nd moment exists $\Rightarrow$ weak stationary.
+    \item In general, weak stationary $\nRightarrow$ strong stationary.
+    \\Under the special case that $\left\{X_t, t \in T\right\}$ are \underline{normally} distributed: weak stationary $\Rightarrow$ strong stationary.
+\end{enumerate}
+
+\begin{definition}[Time Homogeneity / Transition Stationary][8.2.3]
+    A stochastic process is said to be time homogeneous if their transition probabilities only depend on the time difference instead of the time index:
+    \[P(X_t = b \mid X_s = a) \text{ is a function of } t - s \text{ only}\]
+    for any arbitrary $a$ and $b$.
+\end{definition}
+Comment: time homogeneity means ``transition time-shift invariant'':
+\[P(\underbrace{X_1 = a \mid X_0 = b}_{\text{diff} = 1}) = P(X_{100} = a \mid X_{99} = b)\]
+
+\subsection{Section 8.3 Discrete Time Markov Chain}
+Both state space and index space are discrete ``Markov process''.
+
+\begin{definition}[Discrete Time Markov Chain][8.3]
+    A discrete time Markov chain $\left\{X_n, n \in T\right\}$ is a Markov process whose state space is a countable or finite set, and whose index set $T = \left\{0, 1, 2, \dots\right\}$.
+\end{definition}
+Note: we usually label the state space of the process by the non-negative integers $(0, 1, 2, \dots)$ and speak of $X_n = i$ as ``$X_n$ being in state $i$''.
+
+\begin{definition}[Transition Probability][8.3.1]
+    The probability of $X_n$ being in state $j$ given $X_m$ being in state $i$ is denoted as
+    \[P_{i,j}^{m,n} = P(X_n = j \mid X_m = i), \quad n > m\]
+    This is called the transition probability.
+\end{definition}
+Aside: ``one-step transition probability''
+\[P_{i,j}^{n,n+1} = P(X_{n+1} = j \mid X_n = i)\]
+When the discrete time Markov chain has the time homogeneity property, then the one-step transition probability can be reduced:
+\[P_{i,j} = P_{i,j}^{n,n+1} \quad \text{for any } n\]
+
+\begin{definition}[Transition Matrix][8.3.2]
+    The transition matrix is formed by arranging the transition probabilities as follows (we are referring to the transition stationary chain):
+    \[\mathbb{P} = \begin{pmatrix}
+        P_{00} & P_{01} & \cdots & P_{0j} & \cdots\\
+        P_{10} & P_{11} & \cdots & P_{1j} & \cdots\\
+        \vdots & \vdots & & & \\
+        P_{i0} & P_{i1} & \cdots & P_{ij} & \cdots\\
+        \vdots & \vdots & & \vdots &
+    \end{pmatrix}\]
+    {\color{blue!55!black}The $i$-th row means the chain being in state $i$ before transition.}
+    \\{\color{red!70!black}The $j$-th column means the chain being in state $j$ after transition.}
+    \\The transition matrix satisfies the following properties:
+    \begin{enumerate}[label=\roman*)]
+        \item $P_{ij} \geq 0$ for all $i, j$
+        \item $P_{ij} \leq 1$ for all $i, j$
+        \item $\sum_{j=0}^\infty P_{ij} = 1$ for $i = 0, 1, 2, \dots$
+    \end{enumerate}
+\end{definition}
+
+\begin{theorem}[][8.3.3]
+    A discrete time transition stationary Markov chain is completely determined by its initial state and the transition matrix (in terms of probabilities), i.e.
+    \begin{align*}
+        P(X_0 = a_0, X_1 = a_1, \dots, X_n = a_n) &= P(X_0 = a_0)\cdot\prod_{r=0}^{n-1}P_{a_r, a_{r+1}}\\
+        &= \mu_{a_0}\prod_{r=0}^{n-1}P_{a_r, a_{r+1}}
+    \end{align*}
+    where $\mu_{a_0} = P(X_0 = a_0)$ denotes the initial probability.
+\end{theorem}
+
+\begin{example}[][\relax]
+    \begin{align*}
+        P(X_0 = 1, X_1 = 3, X_2 = 4) &= \mu_1\cdot P_{1,3}\cdot P_{3,4}\\
+        &= P(X_0 = 1)\cdot P(X_1 = 3 \mid X_0 = 1)\cdot P(X_2 = 4 \mid X_1 = 3, \cancel{X_0 = 1})
+    \end{align*}
+\end{example}
+
+\begin{example}[][\relax]
+    For
+    \[\mathbb{P} = \begin{pmatrix} 0.8 & {\color{green!50!black}0.2}\\ 0.3 & {\color{orange!80!black}0.7}\end{pmatrix} \quad \text{and} \quad \vec{\mu} = \begin{pmatrix}{\color{red!70!black}0.4}\\ 0.6\end{pmatrix}\]
+    \begin{align*}
+        P(X_0 = 0, X_1 = 1, X_2 = 1) &= P(X_0 = 0)\cdot P(X_1 = 1 \mid X_0 = 0)\cdot P(X_2 = 1 \mid X_1 = 1)\\
+        &= {\color{red!70!black}\mu_0}\cdot{\color{green!50!black}P_{0,1}}\cdot{\color{orange!80!black}P_{1,1}}\\
+        &= 0.4 \times 0.2 \times 0.7 = 0.056
+    \end{align*}
+\end{example}
+
+\begin{example}[Certain Examples][8.3.4]
+    \heading{A. Spatially Homogeneous Markov Chains}
+    Let $\xi$ denote a discrete-valued random variable whose possible values are non-negative integers, and
+    \[P(\xi = i) = a_i \geq 0 \quad \text{and} \quad \sum_{i=0}^\infty a_i = 1\]
+    Let $\xi_1, \xi_2, \dots, \xi_n, \dots$ represent independent copies of $\xi$.
+    \begin{enumerate}[label=\roman*)]
+        \item Consider the process $X_n$, $n = 0, 1, \dots$ defined by
+        \[X_n = \xi_n \quad \Rightarrow \quad \text{``$\left\{X_n\right\}$ are i.i.d.''}\]
+        \begin{align*}
+            P_{i,j}^{n,n+1} &= P(X_{n+1} = j \mid X_n = i)\\
+            &= P(X_{n+1} = j) & &\text{because of independence}\\
+            &= P(\xi_{n+1} = j) = P(\xi = j) = a_j
+        \end{align*}
+        The transition matrix under this case:
+        \[\mathbb{P} = \begin{pmatrix} a_0 & a_1 & a_2 & \cdots\\ a_0 & a_1 & a_2 & \cdots\\ \vdots & \vdots & \vdots & \end{pmatrix}\]
+        \item Partial sum $\eta_n = \xi_1 + \xi_2 + \cdots + \xi_n$, $n = 1, 2, \dots$ and $\eta_0 = 0$.
+        \begin{align*}
+            P_{i,j}^{n,n+1} &= P(\eta_{n+1} = j \mid \eta_n = i)\\
+            &= P(\xi_1 + \xi_2 + \cdots + \xi_{n+1} = j \mid \xi_1 + \xi_2 + \cdots + \xi_n = i)\\
+            &= P(\xi_{n+1} = j - i \mid \xi_1 + \xi_2 + \cdots + \xi_n = i)\\
+            &= P(\xi_{n+1} = j - i)\\
+            &= P(\xi = j - i) = \begin{cases} 0 & j < i\\ a_{j-i} & j \geq i\end{cases}
+        \end{align*}
+        \[\mathbb{P} = \begin{pmatrix} a_0 & a_1 & a_2 & \cdots\\ 0 & a_0 & a_1 & \cdots\\ 0 & 0 & a_0 & \cdots\\ \vdots & \vdots & \vdots & \end{pmatrix} \quad \text{(triangle pattern)}, \qquad P_{i,j} = \begin{cases} 0 & j < i\\ a_{j-i} & j \geq i\end{cases}\]
+    \end{enumerate}
+
+    \heading{B. One-dimensional Random Walk}
+    A one-dimensional random walk is a Markov chain whose state space is a finite or countably infinite subset $a, a+1, \dots, b$ of integers, in which the random variable, if it is in state $i$, can in a single transition either stay in state $i$ or move to one of the adjacent states $i-1$, $i+1$.
+    \\At each time, $X_n = i \Rightarrow X_{n+1}$:
+    \begin{itemize}
+        \item moves to $i - 1$ w.p.\ $q_i$
+        \item stays in $i$ w.p.\ $r_i$
+        \item moves to $i + 1$ w.p.\ $p_i$
+    \end{itemize}
+    \[\mathbb{P} = \begin{pmatrix}
+        r_0 & p_0 & 0 & 0 & \cdots\\
+        q_1 & r_1 & p_1 & 0 & \cdots\\
+        0 & q_2 & r_2 & p_2 & \cdots\\
+        \vdots & \vdots & \vdots & \vdots &
+    \end{pmatrix}\]
+\end{example}
+
+\begin{theorem}[The Chapman-Kolmogorov Theorem][8.3.5]
+    If the one-step transition probability matrix of a Markov chain is $\mathbb{P} = (P_{ij})_{i,j}$, then the $n$-step transition probability
+    \[P_{ij}^n = \sum_{k=0}^\infty P_{ik}^r\cdot P_{kj}^s\]
+    for any fixed pair of non-negative integers $r$ and $s$ such that $r + s = n$.
+\end{theorem}
+E.g. two-step transition:
+\[P_{i,j}^2 = \sum_{k=0}^\infty P_{i,k}\cdot P_{k,j}\]
+In matrix form, the $n$-step transition matrix
+\[\mathbb{P}^n = \underbrace{\mathbb{P} \times \mathbb{P} \times \cdots \times \mathbb{P}}_{n}\]
+where all the ``$\times$'' are matrix products.

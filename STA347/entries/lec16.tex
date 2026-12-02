@@ -1,0 +1,89 @@
+% !TeX root = ../main.tex
+
+\newlecture[Convergence to a Constant, Slutsky and Characteristic Functions]
+
+Last time: Corollary 7.3.2. If $X_n \overset{P}{\longrightarrow} X$, then $X_n \overset{D}{\longrightarrow} X$, but the reverse is NOT true.
+
+\begin{lemma}[][7.3.3]
+    If $X_n \overset{D}{\longrightarrow} c$, where $c$ is a constant, then
+    \[X_n \overset{P}{\longrightarrow} c\]
+\end{lemma}
+Remark:
+\[X_n \overset{P}{\longrightarrow} X \Rightarrow X_n \overset{D}{\longrightarrow} X\]
+but the ``reverse'' ($\Leftarrow$) may not be true. Under a special condition, $c$ is a constant:
+\[X_n \overset{D}{\longrightarrow} c \Rightarrow X_n \overset{P}{\longrightarrow} c\]
+and the reverse is also true.
+\begin{proof}
+    First, we let $F$ be the CDF of the random variable $X \equiv c$ (always equal). We want $X_n \overset{P}{\longrightarrow} X$, where $X \equiv c$.
+    \\Assuming $X_n$ is continuous,
+    \begin{align*}
+        \lim_{n\to\infty} P(|X_n - c| > \varepsilon) &= \lim_{n\to\infty}\left[{\color{blue!55!black}P(X_n > c + \varepsilon)} + {\color{green!50!black}P(X_n < c - \varepsilon)}\right]\\
+        &= \lim_{n\to\infty}\left[{\color{blue!55!black}1 - F_n(c + \varepsilon)} + {\color{green!50!black}F_n(c - \varepsilon)}\right]\\
+        &= 1 - \underbrace{F(c + \varepsilon)}_{1} + \underbrace{F(c - \varepsilon)}_{0}
+    \end{align*}
+    (we know $X_n \overset{D}{\longrightarrow} X$, so $F_n \to F$ at the continuity points $c \pm \varepsilon$.)
+    \\$X$ is a RV that always ``$= c$'', so $F(c - \varepsilon) = 0$ and $F(c + \varepsilon) = 1$:
+    \begin{center}
+    \begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+        \draw[->] (-0.3,0) -- (4,0) node[right]{$x$};
+        \draw[->] (0,-0.2) -- (0,1.6) node[above]{$F$};
+        \draw[thick, blue!55!black] (-0.3,0) -- (2,0);
+        \fill[blue!55!black] (2,1) circle (1.5pt);
+        \draw[blue!55!black, fill=white] (2,0) circle (1.5pt);
+        \draw[thick, blue!55!black] (2,1) -- (3.8,1);
+        \draw[dotted] (0,1) -- (2,1);
+        \node[left] at (0,1) {$1$};
+        \node[below] at (2,0) {$c$};
+    \end{tikzpicture}
+    \end{center}
+    \[= 1 - 1 + 0 = 0\]
+    Therefore, $X_n \overset{P}{\longrightarrow} c$.
+\end{proof}
+
+\begin{theorem}[Slutsky's Theorem][7.3.4]
+    If $X_n \overset{D}{\longrightarrow} X$ and $Y_n \overset{D}{\longrightarrow} c$, where $c$ is a constant,
+    \begin{itemize}
+        \item $X_n + Y_n \overset{D}{\longrightarrow} X + c$
+        \item $X_nY_n \overset{D}{\longrightarrow} Xc$
+        \item $X_n/Y_n \overset{D}{\longrightarrow} X/c$ if $c \neq 0$
+    \end{itemize}
+\end{theorem}
+Note: $Y_n \overset{D}{\longrightarrow} c$, a constant. In other words, if $Y_n \overset{D}{\longrightarrow} Y$, where $Y$ is a RV, we don't have the 3 properties.
+\\However, if the random vector
+\[\begin{pmatrix} X_n\\ Y_n\end{pmatrix} \overset{D}{\longrightarrow} \begin{pmatrix} X\\ Y\end{pmatrix}\]
+we do have the 3 conclusions, because joint convergence is stronger, as the correlation between the two is also converging.
+\begin{proof}
+    Only for $X_n + Y_n \overset{D}{\longrightarrow} X + c$.
+    \\What we want to show: for all continuity points $z$ of the CDF of $X + c$,
+    \[\underset{\mathclap{\substack{\Big\uparrow\\ X_n + Y_n}}}{P(X_n + Y_n \leq z)} \to \underset{\mathclap{\substack{\Big\uparrow\\ X + c}}}{P(X + c \leq z)}\]
+    As $\left\{X_n \leq z - c - \varepsilon\right\} \cap \left\{Y_n \leq c + \varepsilon\right\} \subseteq \left\{X_n + Y_n \leq z\right\}$,
+    \begin{align*}
+        P(X_n + Y_n \leq z) &\geq P(X_n \leq z - c - \varepsilon \cap Y_n \leq c + \varepsilon)\\
+        &= P(X_n \leq z - c - \varepsilon) + P(Y_n \leq c + \varepsilon) - \underbrace{P(X_n \leq z - c - \varepsilon \cup Y_n \leq c + \varepsilon)}_{\leq 1}\\
+        &\geq P(X_n \leq z - c - \varepsilon) + P(Y_n \leq c + \varepsilon) - 1\\
+        &= \underbrace{P(X_n \leq z - c - \varepsilon)}_{F_n(z - c - \varepsilon)} - \underbrace{P(Y_n > c + \varepsilon)}_{\to 0}
+    \end{align*}
+    using $P(A \cap B) = P(A) + P(B) - P(A \cup B)$.
+    \\$Y_n \overset{D}{\longrightarrow} c \Rightarrow Y_n \overset{P}{\longrightarrow} c \Rightarrow P(|Y_n - c| > \varepsilon) \to 0$ (Lemma 7.3.3).
+    \\$F_n(z - c - \varepsilon) \to F(z - c - \varepsilon)$ as $X_n \overset{D}{\longrightarrow} X$ (taking $\varepsilon$ so that $z - c - \varepsilon$ is a continuity point of $F$). So
+    \[\liminf_{n\to\infty} P(X_n + Y_n \leq z) \geq P(X \leq z - c - \varepsilon)\]
+    Let $\varepsilon \downarrow 0$: $\to P(X < z - c) = P(X \leq z - c) = P(X + c \leq z)$, since $z - c$ is a continuity point of $F$.
+    \\Similarly, $X_n + Y_n \leq z$ and $Y_n \geq c - \varepsilon$ $\Rightarrow X_n \leq z - c + \varepsilon$:
+    \[\underbrace{P(X_n \leq z - c + \varepsilon)}_{\to P(X \leq z - c + \varepsilon)} \geq P(X_n + Y_n \leq z) - \underbrace{P(Y_n < c - \varepsilon)}_{\to 0 \text{ as } Y_n \overset{P}{\to} c}\]
+    \[\Rightarrow \limsup_{n\to\infty} P(X_n + Y_n \leq z) \leq P(X \leq z - c + \varepsilon) \xrightarrow{\varepsilon \downarrow 0} P(X \leq z - c)\]
+    \[\Rightarrow P(X_n + Y_n \leq z) \to P(X \leq z - c) = P(X + c \leq z) \quad \text{as } n \to \infty\]
+\end{proof}
+
+\begin{definition}[The Characteristic Function of a RV][7.4]
+    A random variable $X$ has a unique characteristic function defined by
+    \[\varphi(t) = Ee^{itX} = E\cos(tX) + iE\sin(tX)\]
+\end{definition}
+Note: the moment generating function is
+\[M_X(t) = E(e^{tX})\]
+and the characteristic function is
+\[\varphi_X(t) = E(e^{{\color{red!70!black}i}tX})\]
+
+\begin{lemma}[Euler's Formula][7.4.1]
+    For any $x \in \R$,
+    \[e^{ix} = \cos(x) + i\sin(x)\]
+\end{lemma}

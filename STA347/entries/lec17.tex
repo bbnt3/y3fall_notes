@@ -1,0 +1,76 @@
+% !TeX root = ../main.tex
+
+\newlecture[Characteristic Functions and the Central Limit Theorem]
+
+Recall Def 7.4 (the characteristic function of a RV):
+\[\varphi(t) = Ee^{\fbox{$\scriptstyle i$}tX} = E\cos(tX) + iE\sin(tX)\]
+The reason why we need the characteristic function is that the moment generating function may not exist under certain cases.
+
+\begin{proposition}[Properties of the Characteristic Function][7.4.1]
+    \begin{enumerate}[label=\roman*)]
+        \item $\varphi(0) = 1$
+        \item $\varphi(-t) = \overline{\varphi(t)}$
+        \item $|\varphi(t)| \leq 1$
+        \item $|\varphi(t+h) - \varphi(t)| \leq E|e^{ihX} - 1|$
+        \item $E[e^{it(aX+b)}] = e^{itb}\varphi(at)$
+    \end{enumerate}
+\end{proposition}
+
+\begin{proposition}[][7.4.2]
+    If $X$ and $Y$ are independent with characteristic functions $\varphi_X$ and $\varphi_Y$ respectively, then the characteristic function of $Z = X + Y$ is
+    \[\varphi_Z(t) = \varphi_X(t)\varphi_Y(t)\]
+    \begin{proof}
+        \begin{align*}
+            \varphi_Z(t) &= E[e^{it(X+Y)}]\\
+            &= E[e^{itX}\cdot e^{itY}]\\
+            &= E[e^{itX}]\cdot E[e^{itY}] & &\text{because $X, Y$ independent}\\
+            &= \varphi_X(t)\cdot\varphi_Y(t)
+        \end{align*}
+    \end{proof}
+\end{proposition}
+
+\begin{lemma}[][7.4.3]
+    If $X_n$ and $Y_n$ are independent for all $n$, and $X$ and $Y$ are also independent, and further we have
+    \[X_n \overset{D}{\longrightarrow} X \quad \text{and} \quad Y_n \overset{D}{\longrightarrow} Y,\]
+    then $X_n + Y_n \overset{D}{\longrightarrow} X + Y$.
+\end{lemma}
+Remark: this is an application of the continuous mapping theorem for the bivariate case: if $X_n \overset{D}{\longrightarrow} X$ then $g(X_n) \overset{D}{\longrightarrow} g(X)$ if $g(\cdot)$ continuous.
+
+\begin{lemma}[][7.5.1]
+    For any random variable with $E|X|^k < \infty$ for $0 \leq k \leq m$,
+    \[\varphi_X(t) = \sum_{k=0}^m \frac{(it)^k}{k!}EX^k + \underbrace{o(|t|^m)}_{\substack{\text{remaining terms of}\\ \text{the Taylor's expansion}}}\]
+\end{lemma}
+Let $f(t) = e^{itX}$ and apply Taylor's expansion of $f(t)$ at $t = 0$:
+\begin{align*}
+    f(0) &= e^0 = 1\\
+    f'(t) &= iXe^{itX}, & f'(0) &= iX\\
+    f''(t) &= i^2X^2e^{itX} = -X^2e^{itX}, & f''(0) &= -X^2
+\end{align*}
+\begin{align*}
+    f(t) &= f(0) + \frac{t-0}{1!}f'(0) + \frac{(t-0)^2}{2!}f''(0) + \cdots\\
+    &= 1 + t\cdot iX - \frac{t^2}{2}X^2 + \cdots\\
+    \varphi(t) &= E[e^{itX}]\\
+    &= 1 + itE(X) - \frac{t^2}{2}E(X^2) + \underbrace{\cdots}_{o(|t|^2)}
+\end{align*}
+
+\begin{theorem}[The Central Limit Theorem][7.5.2]
+    If $X_1, X_2, \dots$ are i.i.d.\ with $E(X_i) = 0$ and $E(X_i^2) = \sigma^2 < \infty$ [i.e.\ $\Var(X_i) = \sigma^2 < \infty$], then
+    \[Y_n = \frac{1}{\sqrt{n}}\sum_{i=1}^n X_i \overset{D}{\longrightarrow} Z \sim N(0, \sigma^2)\]
+    \begin{proof}
+        From Lemma 7.5.1,
+        \begin{align*}
+            \varphi_{X_i}(t) &= 1 + itE(X) - \frac{t^2}{2}E(X^2) + o(t^2)\\
+            &= 1 - \frac{\sigma^2t^2}{2} + o(t^2)
+        \end{align*}
+        Thus, because $Y_n = \frac{1}{\sqrt{n}}\sum_{i=1}^n X_i$ (Prop 7.4.2 and 7.4.1 v)),
+        \begin{align*}
+            \lim_{n\to\infty}\varphi_{Y_n}(t) &= \lim_{n\to\infty}\left[\varphi_{X_i}(t/\sqrt{n})\right]^n\\
+            &= \lim_{n\to\infty}\Big[1 - \frac{\sigma^2}{2n}t^2 + \underbrace{o\left(\frac{t^2}{n}\right)}_{\text{discard this term}}\Big]^n\\
+            &= \lim_{n\to\infty}\left\{\left[1 - \frac{1}{\frac{2n}{\sigma^2t^2}}\right]^{\frac{2n}{\sigma^2t^2}}\right\}^{\sigma^2t^2/2}\\
+            &= e^{-\sigma^2t^2/2}
+        \end{align*}
+        which is the characteristic function of the $N(0, \sigma^2)$ distribution.
+        \\Therefore
+        \[Y_n \overset{D}{\longrightarrow} N(0, \sigma^2)\]
+    \end{proof}
+\end{theorem}

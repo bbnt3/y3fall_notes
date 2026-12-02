@@ -58,3 +58,10 @@
 \contentsline {section}{Lecture 14: Polynomial Approximation and Glivenko-Cantelli}{51}{section*.28}%
 \contentsline {part}{Chapter 7: Central Limit Theorem}{53}{section*.29}%
 \contentsline {section}{Lecture 15: Weak Convergence, Skorokhod and Portmanteau}{53}{section*.30}%
+\contentsline {section}{Lecture 16: Convergence to a Constant, Slutsky and Characteristic Functions}{57}{section*.31}%
+\contentsline {section}{Lecture 17: Characteristic Functions and the Central Limit Theorem}{60}{section*.32}%
+\contentsline {part}{Chapter 8: Introduction to Stochastic Processes}{62}{section*.33}%
+\contentsline {section}{Lecture 18: Introduction to Stochastic Processes}{62}{section*.34}%
+\contentsline {section}{Lecture 19: Stationarity and Discrete Time Markov Chains}{64}{section*.35}%
+\contentsline {subsection}{Section 8.2 Stationary}{64}{section*.36}%
+\contentsline {subsection}{Section 8.3 Discrete Time Markov Chain}{65}{section*.37}%
