@@ -9,3 +9,4 @@
 \contentsline {section}{Lecture 9: Mean-Variance Portfolio Theory}{55}{section*.10}%
 \contentsline {section}{Lecture 10: Markowitz Portfolio Theory}{65}{section*.11}%
 \contentsline {section}{Lecture 11: The Capital Asset Pricing Model (CAPM)}{74}{section*.22}%
+\contentsline {section}{Lecture 12: Options}{81}{section*.23}%
