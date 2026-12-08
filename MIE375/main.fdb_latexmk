@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796661543.01494 "main.tex" "main.pdf" "main" 1796661547.22991 0
+["pdflatex"] 1796665095.92573 "main.tex" "main.pdf" "main" 1796665100.33787 0
   "../template/preamble.tex" 1791217002.22348 7297 0fd95ed11559886728354c86763c30db ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1202520719 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
@@ -63,6 +63,7 @@
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1248133631 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb" 1255129361 121021 1bf809ce4a594679006bd72263eba59b ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx12.pfb" 1255129361 116908 1fca96723793882c2e0160350c192fc8 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx8.pfb" 1255129361 125241 1d6de6a4ab0d08571b46009b6426dace ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb" 1255129361 112766 bdd4fa8b13a0d7dd137624085bd31d40 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmex10.pfb" 1254269338 23055 2e5b42921de910eaa97b85df04ca4891 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi10.pfb" 1254269338 30388 702fae6a5f0e6e9c48a1d872b442ffcf ""
@@ -240,11 +241,11 @@
   "entries/lec09.tex" 1794503523.13823 22586 bce318344e2e04b15e7c2ca6f2cf1bd8 ""
   "entries/lec10.tex" 1796022267.54412 24111 11d8b5ea1b75c6d53ae661a033d08d75 ""
   "entries/lec11.tex" 1796022267.70369 17749 a4bde16c4be1335236859dc6f276f428 ""
-  "entries/lec12.tex" 1796661516.67512 29643 d6cd43436581f51101d34b1542e114ba ""
-  "main.aux" 1796661547.08537 1628 1699c2304dfec17a45a59d469509649e "pdflatex"
-  "main.out" 1796661547.08584 2979 7a963d5a35e700ceb43ff9c2bd140e1e "pdflatex"
+  "entries/lec12.tex" 1796665095.80512 40224 925c66ddd151f41e1c9d1e38ba04d1bf ""
+  "main.aux" 1796665100.15648 1628 1048b2ba65bcbf96458fc1f033f6268c "pdflatex"
+  "main.out" 1796665100.15709 2979 7a963d5a35e700ceb43ff9c2bd140e1e "pdflatex"
   "main.tex" 1796661482.31276 2084 6d5a23ca14a209b51905c464b7df1f98 ""
-  "main.toc" 1796661547.08605 973 7b45c0835e08253995fa7fd899e2c142 "pdflatex"
+  "main.toc" 1796665100.15731 973 7b45c0835e08253995fa7fd899e2c142 "pdflatex"
   (generated)
   "main.aux"
   "main.log"

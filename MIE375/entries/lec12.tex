@@ -287,31 +287,78 @@ Key factors in determining option value:
 \heading{Binomial Model of Asset Prices}
 Over each period the price is multiplied by either $u$ (up) or $d$ (down), with $u > d$. A riskless bond grows by $R = 1 + r$ per period.
 \begin{center}
-\begin{tikzpicture}
-    \node (S) at (0,0) {$S$};
-    \node (U) at (2.2,0.8) {$uS$};
-    \node (D) at (2.2,-0.8) {$dS$};
-    \draw[->] (S) -- (U);
-    \draw[->] (S) -- (D);
-    \node at (1.1,-1.6) {stock};
-    \begin{scope}[xshift=5cm]
-        \node (B) at (0,0) {$1$};
-        \node (BU) at (2.2,0.8) {$R$};
-        \node (BD) at (2.2,-0.8) {$R$};
-        \draw[->] (B) -- (BU);
-        \draw[->] (B) -- (BD);
-        \node at (1.1,-1.6) {bond};
-    \end{scope}
+\begin{tikzpicture}[x=2.2cm, y=0.6cm]
+    \node (n00) at (0,0) {$S$};
+    \node (n11) at (1,1) {$uS$};
+    \node (n10) at (1,-1) {$dS$};
+    \node (n22) at (2,2) {$u^2S$};
+    \node (n21) at (2,0) {$udS$};
+    \node (n20) at (2,-2) {$d^2S$};
+    \node (n33) at (3,3) {$u^3S$};
+    \node (n32) at (3,1) {$u^2dS$};
+    \node (n31) at (3,-1) {$ud^2S$};
+    \node (n30) at (3,-3) {$d^3S$};
+    \draw[->] (n00) -- (n11); \draw[->] (n00) -- (n10);
+    \draw[->] (n11) -- (n22); \draw[->] (n11) -- (n21);
+    \draw[->] (n10) -- (n21); \draw[->] (n10) -- (n20);
+    \draw[->] (n22) -- (n33); \draw[->] (n22) -- (n32);
+    \draw[->] (n21) -- (n32); \draw[->] (n21) -- (n31);
+    \draw[->] (n20) -- (n31); \draw[->] (n20) -- (n30);
+    \foreach \t in {0,1,2,3} \node at (\t,-4.1) {\small $t = \t$};
+    \draw[decorate, decoration={brace, amplitude=6pt}, thick, red!70!black] (3.42,3.4) -- (3.42,-3.4)
+        node[midway, right=8pt, align=left, text=black] {possible values of $S_T$\\(drawn for $T = 3$)\\[3pt]in general, for any $T$:\\$S_T = u^j d^{\,T-j} S$,\\$j = 0, 1, \dots, T$};
 \end{tikzpicture}
 \end{center}
+\begin{itemize}
+    \item The tree \dbb{recombines}: an up move followed by a down move reaches the same price as down then up ($udS = duS$), so after $t$ periods there are only $t + 1$ possible prices, not $2^t$.
+    \item The maturity $T$ can be \dbb{any} number of periods; the tree above just stops at $T = 3$. In general, after $T$ periods with $j$ up moves (and $T - j$ down moves) the price is
+    \[S_T = u^j d^{\,T-j} S, \qquad j = 0, 1, \dots, T\]
+    \item The bond is riskless, so it grows by $R$ every period whichever way the stock moves: $1 \to R \to R^2 \to R^3 \to \cdots$
+\end{itemize}
+The far right column of the tree lists every value $S_T$ can take at maturity. A European call pays $\max\{S_T - K,\ 0\}$ at each of those end nodes, so pricing the option is about the \dbb{expected payoff over the end nodes}, discounted back to today:
+\[\boxed{C = \frac{1}{R^T}\,\underbrace{\mathbb{E}\big[\max\{S_T - K,\ 0\}\big]}_{\text{expected payoff}}}\]
+Here $\max\{S_T - K,\ 0\}$ is the call's \rb{payoff} at maturity, and $\dfrac{1}{R^T}$ discounts it back to today.
+The expectation is taken with the \rb{risk-neutral probabilities} (derived below from replication), \ul{not} the real probabilities of up and down moves. Written out for a general $T$, with $q$ the risk-neutral probability of an up move, there are $\binom{T}{j}$ paths with $j$ up moves, each with probability $q^j(1-q)^{T-j}$, so
+\[\boxed{C = \frac{1}{R^T}\sum_{j=0}^{T}\underbrace{\binom{T}{j}\,q^j(1-q)^{T-j}}_{\text{prob.\ of } j \text{ up moves}}\ \underbrace{\max\!\big\{u^j d^{\,T-j} S - K,\ 0\big\}}_{\text{payoff with } j \text{ up moves}}}\]
+\begin{itemize}
+    \item $T = 1$: \quad $C = \dfrac{1}{R}\Big[q\max\{uS - K, 0\} + (1-q)\max\{dS - K, 0\}\Big]$
+    \item $T = 2$: \quad $C = \dfrac{1}{R^2}\Big[q^2\max\{u^2S - K, 0\} + 2q(1-q)\max\{udS - K, 0\} + (1-q)^2\max\{d^2S - K, 0\}\Big]$
+\end{itemize}
 \keypoint{No arbitrage requires $\rb{u > R > d}$.}
 If $R \ge u$, the bond always does at least as well as the stock (short the stock, buy the bond). If $d \ge R$, the stock always does at least as well as the bond (borrow, buy the stock).
 
 \header{Binomial Option Pricing by Replication}
 \heading{Key Economic Idea: Replication of Option Payoffs}
-Build a portfolio of $a$ shares of stock and $b$ dollars in the riskless bond that has \dbb{exactly the same payoff} as the option in both states. This is the \rb{replicating portfolio}.
-\keypoint{The cost of the replicating portfolio must be the price of the option!}
-Why: if the option traded at any other price, you could buy the cheaper of the two and sell the more expensive one. The payoffs cancel exactly at maturity, leaving a riskless profit today, which is an arbitrage.
+\keypoint{\rb{Key idea: replication.} Build a portfolio of stock and bond whose payoff is \rb{identical} to the option's payoff in \ul{every} state. Then the option must cost the same as that portfolio.}
+\begin{definition}[\rb{Replicating Portfolio}]
+    A portfolio of $a$ shares of stock and $b$ dollars in the riskless bond that has \dbb{exactly the same payoff} as the option in both the up state and the down state.
+\end{definition}
+\begin{center}
+\begin{tikzpicture}
+    \node (P) at (0,0) {$\underbrace{aS + b}_{\text{portfolio}} \ \textcolor{red!70!black}{\boldsymbol{=}}\ \underbrace{C_0}_{\text{option}}$};
+    \node[right] (PU) at (3.2,1.0) {$\underbrace{a\,uS + bR}_{\text{portfolio}} \ \textcolor{red!70!black}{\boldsymbol{=}}\ \underbrace{C_u}_{\text{option}}$};
+    \node[right] (PD) at (3.2,-1.0) {$\underbrace{a\,dS + bR}_{\text{portfolio}} \ \textcolor{red!70!black}{\boldsymbol{=}}\ \underbrace{C_d}_{\text{option}}$};
+    \draw[->] (P.east) -- node[above, sloped] {\small up} (PU.west);
+    \draw[->] (P.east) -- node[below, sloped] {\small down} (PD.west);
+    \node at (0,-2.4) {\small today: same \b{cost}};
+    \node[right] at (3.2,-2.4) {\small maturity: same \b{payoff} in both states};
+    \draw[<-, thick, red!70!black] (1.5,-2.4) -- node[above, text=black] {\small forces} (3.1,-2.4);
+\end{tikzpicture}
+\end{center}
+Matching the payoffs gives \dbb{two equations in the two unknowns} $a$ and $b$:
+\[\boxed{\begin{aligned}
+    \text{up:} \quad a\,uS + bR &= C_u\\
+    \text{down:} \quad a\,dS + bR &= C_d
+\end{aligned}}\]
+Since the payoffs are the same tomorrow, the costs must be the same today:
+\[\boxed{C_0 = aS + b}\]
+where $aS + b$ is the cost of the replicating portfolio today ($a$ shares at price $S$, plus $b$ dollars of bond).
+\keypoint{The cost of the replicating portfolio \rb{must} be the price of the option!}
+\b{Why}: if the option traded at any other price, you could buy the cheaper of the two and sell the more expensive one. The payoffs cancel exactly at maturity, leaving a riskless profit today, which is an \rb{arbitrage}.
+\begin{itemize}
+    \item Option \dbb{too expensive} ($C_0 > aS + b$): sell the option, buy the replicating portfolio.
+    \item Option \dbb{too cheap} ($C_0 < aS + b$): buy the option, sell the replicating portfolio.
+\end{itemize}
 
 \begin{example}
     \b{Given}: a stock with current price $S = 50$ that next period is worth either 75 (up) or 25 (down). The interest rate is $r = 10\%$ per period. A European call option on the stock has strike price $K = 50$ and matures in one period.
@@ -374,6 +421,7 @@ In the example, $\Delta = \dfrac{25 - 0}{75 - 25} = \dfrac{1}{2}$: half a share 
         \draw[->] (U) -- (UU); \draw[->] (U) -- (UD);
         \draw[->] (D) -- (UD); \draw[->] (D) -- (DD);
         \node at (2,-2.6) {stock};
+        \draw[decorate, decoration={brace, amplitude=5pt}, thick, red!70!black] (4.6,2.05) -- (4.6,-2.05) node[midway, right=6pt, text=black] {$S_2$};
         \begin{scope}[xshift=7cm]
             \node (S) at (0,0) {$C_0$};
             \node (U) at (2,0.9) {$C_u$};
@@ -384,7 +432,8 @@ In the example, $\Delta = \dfrac{25 - 0}{75 - 25} = \dfrac{1}{2}$: half a share 
             \draw[->] (S) -- (U); \draw[->] (S) -- (D);
             \draw[->] (U) -- (UU); \draw[->] (U) -- (UD);
             \draw[->] (D) -- (UD); \draw[->] (D) -- (DD);
-            \node at (2,-2.6) {call: $\max(S_2 - 50,\ 0)$};
+            \node at (2,-2.6) {call};
+            \draw[decorate, decoration={brace, amplitude=5pt}, thick, red!70!black] (4.5,2.05) -- (4.5,-2.05) node[midway, right=6pt, text=black, align=left] {\small payoff\\\small $\max\{S_2 - 50, 0\}$};
         \end{scope}
     \end{tikzpicture}
     \end{center}
@@ -408,6 +457,21 @@ In the example, $\Delta = \dfrac{25 - 0}{75 - 25} = \dfrac{1}{2}$: half a share 
     \end{align*}
     so $a = 34.09/50 = 0.6818$, $b = -25a/1.1 = -15.50$, and
     \[C_0 = 50a + b = 34.09 - 15.50 = \boxed{\$18.60}\]
+    The solved tree, with the call value and the replicating portfolio $(a, b)$ at each node:
+    \begin{center}
+    \begin{tikzpicture}[x=3.6cm, y=1.25cm]
+        \node[label={[font=\small, xshift=-9mm]below:{$(a,b) = (0.68,\,-15.50)$}}] (S) at (0,0) {\emphbox{C_0 = 18.60}};
+        \node[label={[font=\small, xshift=-9mm]above:{$(a,b) = (0.83,\,-28.41)$}}] (U) at (1,1) {$C_u = 34.09$};
+        \node[label={[font=\small]below:{$(a,b) = (0,\,0)$}}] (D) at (1,-1) {$C_d = 0$};
+        \node (UU) at (2,2) {62.5};
+        \node (UD) at (2,0) {0};
+        \node (DD) at (2,-2) {0};
+        \draw[->] (S) -- (U); \draw[->] (S) -- (D);
+        \draw[->] (U) -- (UU); \draw[->] (U) -- (UD);
+        \draw[->] (D) -- (UD); \draw[->] (D) -- (DD);
+        \draw[<-, thick, red!70!black] (0.2,-2.6) -- node[below, text=black] {\small solve backwards} (1.8,-2.6);
+    \end{tikzpicture}
+    \end{center}
     The slides round $a$ and $b$ along the way and get $C_u = 34.075$ and $C_0 = 18.59$; the exact values are $34.0909$ and $18.595$.
 \end{example}
 The replicating portfolio \dbb{changes over time}: hold 0.68 shares at the start, then move to 0.83 shares if the stock goes up, or to 0 shares if it goes down.
@@ -450,12 +514,41 @@ The price is the \dbb{expected payoff under the risk-neutral probabilities, disc
 
 \begin{example}
     \b{Given}: the one-period model from before: $S = 50$, up to 75 ($u = 1.5$), down to 25 ($d = 0.5$), $R = 1.1$.
+    \begin{center}
+    \begin{tikzpicture}
+        \node (S) at (0,0) {50};
+        \node (U) at (2.6,0.8) {75};
+        \node (D) at (2.6,-0.8) {25};
+        \draw[->] (S) -- node[above, sloped] {\small $q_u = \ ?$} (U);
+        \draw[->] (S) -- node[below, sloped] {\small $q_d = \ ?$} (D);
+        \node at (1.3,-1.6) {stock};
+    \end{tikzpicture}
+    \end{center}
 
     \b{Find}: (a) the risk-neutral probabilities, (b) the price of a call with strike 50, (c) the price of a put.
 
     \b{Solution}:
     \begin{enumerate}[label=(\alph*)]
         \item $q_u = \dfrac{1.1 - 0.5}{1.5 - 0.5} = 0.6$ and $q_d = \dfrac{1.5 - 1.1}{1.5 - 0.5} = 0.4$.
+
+        Put these on the branches, and each contract's payoff at the end nodes:
+        \begin{center}
+        \begin{tikzpicture}
+            \node (S) at (0,0) {50};
+            \node (U) at (2.6,0.8) {75};
+            \node (D) at (2.6,-0.8) {25};
+            \draw[->] (S) -- node[above, sloped] {\small $0.6$} (U);
+            \draw[->] (S) -- node[below, sloped] {\small $0.4$} (D);
+            \node at (2.6,1.6) {\small stock};
+            \node at (4.6,1.6) {\small call ($K = 50$)};
+            \node at (7.0,1.6) {\small put ($K = 36$)};
+            \node at (9.4,1.6) {\small put ($K = 50$)};
+            \node at (4.6,0.8) {25}; \node at (4.6,-0.8) {0};
+            \node at (7.0,0.8) {0}; \node at (7.0,-0.8) {11};
+            \node at (9.4,0.8) {0}; \node at (9.4,-0.8) {25};
+            \draw[gray] (3.3,1.3) -- (10.6,1.3);
+        \end{tikzpicture}
+        \end{center}
         \item The call pays 25 (up) or 0 (down):
         \[C_0 = \frac{1}{1.1}\big[0.6(25) + 0.4(0)\big] = \boxed{\$13.64}\]
         the same as by replication, with far less work.
@@ -474,21 +567,58 @@ Applying the one-period formula backwards twice gives the price as a discounted 
     \b{Find}: (a) the price of the call with strike 50, (b) the price of an exotic contract that pays the \dbb{maximum stock price reached along the path} (including today's price).
 
     \b{Solution}: the path probabilities are $q_{uu} = 0.36$, $q_{ud} = q_{du} = 0.24$, $q_{dd} = 0.16$.
+    \begin{center}
+    \begin{tikzpicture}[x=2.2cm, y=0.85cm]
+        \node (S) at (0,0) {50};
+        \node (U) at (1,1) {75};
+        \node (D) at (1,-1) {25};
+        \node (UU) at (2,2) {112.5};
+        \node (UD) at (2,0) {37.5};
+        \node (DD) at (2,-2) {12.5};
+        \draw[->] (S) -- node[above, sloped] {\small 0.6} (U);
+        \draw[->] (S) -- node[below, sloped] {\small 0.4} (D);
+        \draw[->] (U) -- node[above, sloped] {\small 0.6} (UU);
+        \draw[->] (U) -- node[above, sloped] {\small 0.4} (UD);
+        \draw[->] (D) -- node[below, sloped] {\small 0.6} (UD);
+        \draw[->] (D) -- node[below, sloped] {\small 0.4} (DD);
+        \node at (2,2.9) {\small $S_2$};
+        \node at (3.1,2.9) {\small probability};
+        \node at (4.5,2.9) {\small call payoff};
+        \draw[gray] (1.7,2.5) -- (5.1,2.5);
+        \node at (3.1,2) {$0.6^2 = 0.36$}; \node at (4.5,2) {62.5};
+        \node at (3.1,0) {$2(0.24) = 0.48$}; \node at (4.5,0) {0};
+        \node at (3.1,-2) {$0.4^2 = 0.16$}; \node at (4.5,-2) {0};
+    \end{tikzpicture}
+    \end{center}
     \begin{enumerate}[label=(\alph*)]
         \item Only the up-up path pays ($112.5 - 50 = 62.5$):
         \[C_0 = \frac{0.36(62.5)}{(1.1)^2} = \frac{22.5}{1.21} = \boxed{\$18.60}\]
-        \item The payoff depends on the whole path, not just the final price:
+        \item The payoff depends on the whole path, not just the final price, so draw the tree \dbb{without recombining} (up-down and down-up both end at 37.5 but have different maxima):
         \begin{center}
-        \begin{tabular}{lccc}
-            \toprule
-            Path & Prices & Payoff (max) & Probability\\
-            \midrule
-            up, up & $50 \to 75 \to 112.5$ & 112.5 & 0.36\\
-            up, down & $50 \to 75 \to 37.5$ & 75 & 0.24\\
-            down, up & $50 \to 25 \to 37.5$ & 50 & 0.24\\
-            down, down & $50 \to 25 \to 12.5$ & 50 & 0.16\\
-            \bottomrule
-        \end{tabular}
+        \begin{tikzpicture}[x=2.1cm, y=0.62cm]
+            \node (S) at (0,0) {50};
+            \node (U) at (1,2) {75};
+            \node (D) at (1,-2) {25};
+            \node (UU) at (2,3) {112.5};
+            \node (UD) at (2,1) {37.5};
+            \node (DU) at (2,-1) {37.5};
+            \node (DD) at (2,-3) {12.5};
+            \draw[->] (S) -- node[above, sloped] {\small 0.6} (U);
+            \draw[->] (S) -- node[below, sloped] {\small 0.4} (D);
+            \draw[->] (U) -- node[above, sloped] {\small 0.6} (UU);
+            \draw[->] (U) -- node[below, sloped] {\small 0.4} (UD);
+            \draw[->] (D) -- node[above, sloped] {\small 0.6} (DU);
+            \draw[->] (D) -- node[below, sloped] {\small 0.4} (DD);
+            \node at (2,4.2) {\small $S_2$};
+            \node at (3.0,4.2) {\small path};
+            \node at (4.2,4.2) {\small payoff (max)};
+            \node at (5.4,4.2) {\small probability};
+            \draw[gray] (1.7,3.7) -- (6.0,3.7);
+            \node at (3.0,3) {\small up, up}; \node at (4.2,3) {112.5}; \node at (5.4,3) {0.36};
+            \node at (3.0,1) {\small up, down}; \node at (4.2,1) {75}; \node at (5.4,1) {0.24};
+            \node at (3.0,-1) {\small down, up}; \node at (4.2,-1) {50}; \node at (5.4,-1) {0.24};
+            \node at (3.0,-3) {\small down, down}; \node at (4.2,-3) {50}; \node at (5.4,-3) {0.16};
+        \end{tikzpicture}
         \end{center}
         \[PV = \frac{0.36(112.5) + 0.24(75) + 0.24(50) + 0.16(50)}{(1.1)^2} = \frac{78.5}{1.21} = \boxed{\$64.88}\]
     \end{enumerate}
@@ -513,11 +643,22 @@ For a derivative whose payoff $CF_j$ depends only on the number of up moves $j$:
 \[PV = \frac{1}{R^T}\sum_{j=0}^{T}\binom{T}{j} q^j (1-q)^{T-j}\,CF_j\]
 
 \heading{European Call Option Price}
-The call pays $CF_j = \max\!\big[u^j d^{T-j} S - K,\ 0\big]$. Let $n$ be the minimum number of up moves needed for the call to finish in the money:
-\[u^n d^{T-n} S > K \quad \Longleftrightarrow \quad n > \frac{\ln\!\big(K/(S d^T)\big)}{\ln(u/d)}\]
-so $n$ is the \dbb{smallest non-negative integer greater than} $\dfrac{\ln(K/(S d^T))}{\ln(u/d)}$. Terms with $j < n$ pay 0, so
+The call pays $CF_j = \max\!\big[u^j d^{T-j} S - K,\ 0\big]$, which is positive only when the final price $u^j d^{T-j} S$ is above $K$. Let $n$ be the \rb{minimum number of upward movements} needed for the payoff to be positive (the call finishes in the money):
+\[\underbrace{u^n d^{T-n} S}_{\substack{\text{final price with}\\ n \text{ up moves}}} > K
+\quad \Longleftrightarrow \quad
+\underbrace{u^n d^{T-n} S - K > 0}_{\text{payoff is positive}}
+\quad \Longleftrightarrow \quad
+n > \frac{\ln\!\big(K/(S d^T)\big)}{\ln(u/d)}\]
+\begin{itemize}
+    \item $j \ge n$ up moves: $u^j d^{T-j} S > K$, so the payoff is $u^j d^{T-j} S - K > 0$.
+    \item $j < n$ up moves: $u^j d^{T-j} S \le K$, so the payoff is $0$.
+\end{itemize}
+The last step solves for $n$: divide by $S d^T$ to get $(u/d)^n > K/(S d^T)$, then take logs.
+
+So $n$ is the \dbb{smallest non-negative integer greater than} $\dfrac{\ln(K/(S d^T))}{\ln(u/d)}$. Terms with $j < n$ pay 0, so the sum can \rb{start at $j = n$ instead of $j = 0$}, and the max is no longer needed (every remaining term is positive):
 \begin{align*}
-    C &= \frac{1}{R^T}\sum_{j=n}^{T}\binom{T}{j} q^j (1-q)^{T-j}\big(u^j d^{T-j} S - K\big)\\
+    C &= \frac{1}{R^T}\sum_{j=0}^{T}\binom{T}{j} q^j (1-q)^{T-j}\max\!\big[u^j d^{T-j} S - K,\ 0\big]\\
+    &= \frac{1}{R^T}\sum_{\textcolor{red!70!black}{\boldsymbol{j=n}}}^{T}\binom{T}{j} q^j (1-q)^{T-j}\big(u^j d^{T-j} S - K\big)\\
     &= S\sum_{j=n}^{T}\binom{T}{j}\left(\frac{uq}{R}\right)^{\!j}\left(\frac{d(1-q)}{R}\right)^{\!T-j} - K R^{-T}\sum_{j=n}^{T}\binom{T}{j} q^j (1-q)^{T-j}
 \end{align*}
 Define
@@ -533,9 +674,25 @@ The slide writes the payoff as $u^n d^{T-j}$ in places; the exponent on $u$ shou
 \begin{example}
     \b{Given}: the two-period call from before: $S = 50$, $K = 50$, $u = 1.5$, $d = 0.5$, $R = 1.1$, $T = 2$, $q = 0.6$.
 
+    \begin{center}
+    \begin{tikzpicture}[x=2.2cm, y=0.75cm]
+        \node (S) at (0,0) {50};
+        \node (U) at (1,1) {75};
+        \node (D) at (1,-1) {25};
+        \node (UU) at (2,2) {112.5};
+        \node (UD) at (2,0) {37.5};
+        \node (DD) at (2,-2) {12.5};
+        \draw[->] (S) -- (U); \draw[->] (S) -- (D);
+        \draw[->] (U) -- (UU); \draw[->] (U) -- (UD);
+        \draw[->] (D) -- (UD); \draw[->] (D) -- (DD);
+        \node[right] at (2.4,2) {\small $j = 2$ up moves: $112.5 > K$, \rb{in the money}};
+        \node[right] at (2.4,0) {\small $j = 1$: $37.5 < K$, pays 0};
+        \node[right] at (2.4,-2) {\small $j = 0$: $12.5 < K$, pays 0};
+    \end{tikzpicture}
+    \end{center}
     \b{Find}: the call price using the binomial formula.
 
-    \b{Solution}: $\dfrac{\ln(50/(50 \cdot 0.5^2))}{\ln(1.5/0.5)} = \dfrac{\ln 4}{\ln 3} = 1.26$, so $n = 2$. Also $q' = \dfrac{1.5}{1.1}(0.6) = 0.8182$.
+    \b{Solution}: $\dfrac{\ln(50/(50 \cdot 0.5^2))}{\ln(1.5/0.5)} = \dfrac{\ln 4}{\ln 3} = 1.26$, so $n = 2$ (as the tree shows, only the $j = 2$ node is in the money). Also $q' = \dfrac{1.5}{1.1}(0.6) = 0.8182$.
     \[\Phi[2;\,2,\,q'] = (q')^2 = 0.6694, \qquad \Phi[2;\,2,\,q] = q^2 = 0.36\]
     \[C = 50(0.6694) - \frac{50}{(1.1)^2}(0.36) = 33.47 - 14.88 = \boxed{\$18.60}\]
     This matches the replication and risk-neutral answers.
