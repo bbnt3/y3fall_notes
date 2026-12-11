@@ -1,0 +1,200 @@
+% !TeX root = ../main.tex
+
+\newlecture[Periodicity, Recurrence and Stationary Distribution]
+
+\subsection{Section 8.4 The Period of a Discrete Time Markov Chain}
+
+\begin{definition}[Period][8.4.2]
+    The period of state $i$ is
+    \[d(i) = \gcd\left\{n \geq 1: P_{ii}^{(n)} > 0\right\}\]
+\end{definition}
+The period characterizes the ``cyclic behaviour'' of a Markov chain.
+\\E.g.\ if $d(i) = 2$, the chain can only go from state $i$ back to itself in a multiple of 2 steps:
+\[P_{ii}^{(0)} = 1, \quad P_{ii}^{(1)} = 0, \quad P_{ii}^{(2)} = 1, \quad P_{ii}^{(3)} = 0, \ \dots\]
+$1, 0, 1, 0, 1, \dots$: the transition probability has a cyclic pattern.
+\\On the contrary, if $d(i) = 1$, then we can investigate each $P_{ii}^{(n)}$ for any $n$ without the need to worry about the cyclic pattern of $P_{ii}^{(n)}$.
+
+\phantomsection\req{aperiodic}\hlt{Aperiodic}: if $d(i) = 1$, then we say state $i$ is aperiodic.
+\\If $d(i) = 1$ for all $i$ (i.e.\ the periods for all states are 1), then we say the entire Markov chain is aperiodic.
+
+\begin{example}[Periods from Transition Diagrams][\relax]
+    Find the period of each state.
+    \begin{center}
+    \begin{tikzpicture}[scale=1, every node/.style={font=\small}, state/.style={draw, circle, inner sep=3pt}]
+        \node[state] (a0) at (0,0) {$0$};
+        \node[state] (a1) at (3,0) {$1$};
+        \draw[->] (a0) to[bend left=35] node[above]{$P_{01} = 1$} (a1);
+        \draw[->] (a1) to[bend left=35] node[below]{$P_{10} = 1$} (a0);
+        \node at (1.5,-1.9) {$d(0) = d(1) = 2$};
+        \begin{scope}[xshift=6.3cm]
+            \node[state] (b0) at (0,0) {$0$};
+            \node[state] (b1) at (1.3,1.1) {$1$};
+            \node[state] (b2) at (2.9,1.1) {$2$};
+            \node[state] (b3) at (2.1,-0.8) {$3$};
+            \draw[->] (b0) to[bend left=20] (b1);
+            \draw[->] (b1) to[bend left=15] (b2);
+            \draw[->] (b2) to[bend left=25] (b0);
+            \draw[->] (b0) to[bend left=15] (b3);
+            \draw[->] (b3) to[bend left=30] (b0);
+            \node at (1.5,-1.9) {$d(0) = d(1) = d(2) = d(3) = 1$};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+    In the second chain, the loops through state 0 have lengths 3 ($0 \to 1 \to 2 \to 0$) and 2 ($0 \to 3 \to 0$).
+    \begin{itemize}
+        \item State 0 can return in 2 or 3 steps: $d(0) = \gcd\left\{2, 3, \dots\right\} = 1$.
+        \item States 1 and 2 can return in 3 steps, or in $3 + 2 = 5$ steps by also taking the loop through state 3: $d(1) = d(2) = \gcd\left\{3, 5, \dots\right\} = 1$.
+        \item State 3 can return in 2 steps, or in $2 + 3 = 5$ steps: $d(3) = \gcd\left\{2, 5, \dots\right\} = 1$.
+    \end{itemize}
+    States that communicate with each other always have the same period.
+\end{example}
+
+\subsection{Section 8.5 Recurrence (continued)}
+
+\begin{definition}[First Passage Time][8.5.2]
+    Define
+    \[T_j = \inf\left\{n \geq 1: X_n = j \mid X_0 = i\right\}\]
+    $T_j$ means the \underline{minimum} time/steps for the Markov chain to go to state $j$, conditioning on the chain starting at state $i$.
+\end{definition}
+Recall Def 8.5.1 (First Passage Probability):
+\[f_{ij}^n = P(X_n = j,\ {\color{red!70!black}X_{n-1} \neq j,\ X_{n-2} \neq j,\ \dots,\ X_1 \neq j} \mid X_0 = i)\]
+$f_{ij}^n$ is the probability that the Markov chain \underline{first} reaches state $j$ at step $n$, given that the chain starts at state $i$.
+
+\begin{theorem}[First Passage Decomposition][8.5.3]
+    For a discrete time Markov chain,
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\displaystyle P_{ij}^n = \sum_{k=0}^n f_{ij}^k P_{jj}^{n-k}$ \quad for $i \neq j$, $n \geq 0$
+        \item $\displaystyle P_{ii}^n = \sum_{k=0}^n f_{ii}^k P_{ii}^{n-k}$ \quad for $n \geq 1$
+    \end{enumerate}
+    $P_{ij}^n$ means the Markov chain starts at state $i$, and is at state $j$ at step $n$:
+    \begin{itemize}
+        \item {\color{blue!55!black}$f_{ij}^k$: the first time the chain reaches state $j$ is at step $k$.}
+        \item {\color{red!70!black}$P_{jj}^{n-k}$: starting from state $j$, the chain is at state $j$ again after the remaining $n - k$ steps.}
+    \end{itemize}
+    \begin{center}
+    \begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+        \foreach \i/\s in {0/0,1/2,3/3,4/4,5/1,6/2,7/1} \node (s\i) at (1.2*\i,0) {$\s$};
+        \node[draw=blue!55!black, thick] (s2) at (2.4,0) {$1$};
+        \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6,6/7} \draw[->] (s\i) -- (s\j);
+        \draw[->, thick, red!70!black] (s2) to[bend left=28] node[above]{back at state 1 after the remaining 5 steps: $P_{11}^5$} (s7);
+        \draw[->, blue!55!black] (2.4,-0.95) -- (s2);
+        \node[below, blue!55!black] at (2.4,-0.95) {first time the chain reaches state 1: $f_{01}^2$};
+        \node[anchor=west] at (8.8,0) {(one path in $P_{01}^7$)};
+    \end{tikzpicture}
+    \end{center}
+    \begin{proof}
+        The proof is an application of the law of total probability (on the step $k$ of the first visit to $j$):
+        \begin{align*}
+            P_{ij}^n &= \sum_{k=0}^n P(\text{the chain first reaches $j$ in $k$ steps, starting at $i$})\\
+            &\qquad\quad \cdot P(\text{the chain goes from $j$ back to $j$ in $n-k$ steps})\\
+            &= \sum_{k=0}^n P(X_k = j,\ X_v \neq j,\ v = 1, 2, \dots, k-1 \mid X_0 = i)\cdot P(X_n = j \mid X_k = j)\\
+            &= \sum_{k=0}^n f_{ij}^k P_{jj}^{n-k}
+        \end{align*}
+    \end{proof}
+\end{theorem}
+
+\begin{definition}[Recurrence][8.5.4]\req{d8.5.4}
+    We define
+    \[f_{ij}^* = \sum_{n=1}^\infty f_{ij}^n = P(T_j < \infty)\]
+    We say state $i$ is \hlt{recurrent} if $f_{ii}^* = 1$.
+    \\We say state $i$ is \hlt{transient} if $f_{ii}^* < 1$.
+\end{definition}
+Comment:
+\begin{itemize}
+    \item $f_{ii}^*$ means the probability that the Markov chain eventually returns to state $i$, regardless of how many steps it will take. In other words, the probability that there exists some finite time $T_i$ such that the chain reaches state $i$ eventually.
+    \item If $f_{ii}^* = 1$, the Markov chain starting at state $i$ will eventually go back to state $i$ with probability 1. Therefore, we say state $i$ is \underline{recurrent}.
+    \item On the other hand, $f_{ii}^* < 1$ means there is a positive probability that, once the Markov chain leaves state $i$, it never goes back again. Therefore, we call it \underline{transient}.
+\end{itemize}
+
+\begin{theorem}[Determine if a State is Recurrent/Transient][8.5.4]\req{t8.5.4}
+    State $i$ is recurrent if and only if
+    \[\sum_{n=0}^\infty P_{ii}^n = \infty\]
+    \begin{proof}
+        Let the chain start at $X_0 = i$, and let $N_i$ denote the total number of visits to state $i$, including the initial visit:
+        \[N_i = \sum_{n=0}^\infty I(X_n = i)\]
+        $E[N_i]$ is, on average, how many visits to state $i$ there are if we let the Markov chain run for an infinitely long time:
+        \begin{align*}
+            E[N_i] &= E\left[\sum_{n=0}^\infty I(X_n = i)\right]\\
+            &= \sum_{n=0}^\infty E[I(X_n = i)] & &\text{by MCT}\\
+            &= \sum_{n=0}^\infty P_{ii}^n & &\text{because } E[I(X_n = i)] = P(X_n = i \mid X_0 = i) = P_{ii}^n
+        \end{align*}
+        On the other hand,
+        \[P(N_i \geq k) = (f_{ii}^*)^{k-1}\]
+        Each time the Markov chain visits state $i$, we can think of it as a new Markov chain starting from the beginning again:
+        \begin{center}
+        \begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+            \node at (0,0.5) {$X_0$}; \node at (0,0) {$i$};
+            \node at (1.7,0.5) {$\cdots$};
+            \node at (3.4,0.5) {$X_t$}; \node (t) at (3.4,0) {$i$};
+            \node at (5.6,0.5) {$\cdots$};
+            \node at (7.8,0.5) {$X_n$}; \node (n) at (7.8,0) {$i$};
+            \draw[->, blue!55!black] (3.4,-0.9) -- (t);
+            \node[below, blue!55!black, align=center] at (3.4,-0.9) {back to $i$ at time $t$:\\ starts from the beginning};
+            \draw[->, blue!55!black] (7.8,-0.9) -- (n);
+            \node[below, blue!55!black, align=center] at (7.8,-0.9) {after some time,\\ visits $i$ again};
+        \end{tikzpicture}
+        \end{center}
+        Each time, the probability that the chain returns to state $i$ is $f_{ii}^*$ (regardless of how many steps it takes). Visiting state $i$ at least $k$ times means the initial visit plus $k - 1$ returns, so the probability is $(f_{ii}^*)^{k-1}$.
+
+        Using $E(X) = \sum_x xP(X = x) = \sum_{x \geq 1} P(X \geq x)$ for non-negative integer-valued $X$,
+        \begin{align*}
+            \sum_{n=0}^\infty P_{ii}^n = E[N_i] &= \sum_{k=1}^\infty P(N_i \geq k)\\
+            &= \sum_{k=1}^\infty (f_{ii}^*)^{k-1}\\
+            &= \begin{cases} \infty & f_{ii}^* = 1\\[2pt] \dfrac{1}{1 - f_{ii}^*} & f_{ii}^* < 1\end{cases}
+        \end{align*}
+        Therefore,
+        \[\sum_{n=0}^\infty P_{ii}^n = \infty \Leftrightarrow f_{ii}^* = 1\]
+    \end{proof}
+\end{theorem}
+
+\begin{example}[One-dimensional Random Walk][\relax]
+    A one-dimensional random walk, where each time the chain has probability $p$ and $q$ of moving to its left or right for 1 unit, is recurrent only if $p = q = 0.5$.
+\end{example}
+
+\begin{theorem}[][8.5.5]
+    For the chain starting at state $i$,
+    \[P(\text{the Markov chain visits state $i$ infinitely often}) = \begin{cases} 1 & \text{if $i$ is recurrent}\\ 0 & \text{if $i$ is transient}\end{cases}\]
+\end{theorem}
+
+\subsection{Section 8.6 Stationary Distribution of a Markov Chain}
+
+\begin{theorem}[][8.6.1]
+    Consider a recurrent, irreducible, aperiodic Markov chain.
+    \begin{enumerate}[label=(\alph*)]
+        \item $\displaystyle\lim_{n\to\infty} P_{ii}^n = \dfrac{1}{\sum_{n=0}^\infty nf_{ii}^n}$\\[4pt]
+        \item $\displaystyle\lim_{n\to\infty} P_{ji}^n = \lim_{n\to\infty} P_{ii}^n$
+    \end{enumerate}
+\end{theorem}
+Comments:
+\begin{enumerate}[label=(\alph*)]
+    \item $\lim_{n\to\infty} P_{ii}^n$ is, in the long run, the probability that the Markov chain is at state $i$.
+    \\Just now, we defined $N_i$ as the number of visits to state $i$, and $E[N_i]$ as the expected number of visits. Now, we let $T_i$ denote the \underline{time interval} (how many steps) between two consecutive visits.
+    \begin{center}
+    \begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+        \draw[thick, red!70!black] (0,0) -- (7,0);
+        \foreach \x in {0,2.8,7} \draw[thick, red!70!black] (\x,-0.12) -- (\x,0.12);
+        \draw[thick, blue!55!black] plot[smooth, tension=0.7] coordinates {(0,0) (0.5,0.4) (1.2,0.6) (2.0,0.35) (2.8,0) (3.6,-0.4) (4.5,-0.65) (5.4,-0.9) (6.3,-0.75) (7,0)};
+        \draw[decorate, decoration={brace, amplitude=5pt}, red!70!black] (2.9,0.2) -- (6.9,0.2) node[midway, above=7pt]{length of the interval between two visits};
+        \node[left] at (0,0) {start at 0};
+        \draw[->] (2.5,-1.1) -- (2.78,-0.2);
+        \node[below] at (2.4,-1.1) {visits state 0 again};
+        \node[right] at (7.1,0) {visits state 0 again};
+    \end{tikzpicture}
+    \end{center}
+    \[E[T_i] = \sum_{n=1}^\infty n\cdot f_{ii}^n\]
+    is the expected length of time for the chain to return to state $i$. In a discrete time chain, it represents the average number of steps for the chain to return to state $i$. So
+    \[\lim_{n\to\infty} P_{ii}^n = \frac{1}{E[T_i]}\]
+    E.g.\ if on average the Markov chain returns to state $i$ every 5 steps, then the long run probability that the Markov chain is at state $i$ is $\frac15$.
+    \item $\lim_{n\to\infty} P_{ii}^n = \lim_{n\to\infty} P_{ji}^n$ means the long run probability doesn't depend on the starting point / initial state.
+\end{enumerate}
+
+\begin{theorem}[Stationary Distribution and Transition Matrix][8.6.2]\req{t8.6.2}
+    Let $\pi_i = \lim_{n\to\infty} P_{ii}^n$ be the stationary probability of state $i$, and let
+    \[\vec{\pi} = \begin{pmatrix} \pi_1\\ \vdots\\ \pi_n\\ \vdots\end{pmatrix}^T\]
+    be the vector of stationary probabilities for all states. Then we have
+    \[\boxed{\vec{\pi} = \vec{\pi}\cdot\mathbb{P}}\]
+    where $\mathbb{P}$ is the transition matrix.
+\end{theorem}
+$\mathbb{P}$ is the 1-step transition probability matrix, and
+\[\mathbb{P}^n = \underbrace{\mathbb{P} \times \mathbb{P} \times \mathbb{P} \times \cdots \times \mathbb{P}}_{n \text{ times}}\]
+Let $n \to \infty$; eventually, you reach the stationary state.

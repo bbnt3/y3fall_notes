@@ -1,0 +1,65 @@
+% !TeX root = ../main.tex
+
+\newlecture[Classification of States and First Passage Probability]
+
+\subsection{Section 8.4 Classification of States of a Markov Chain}
+
+\begin{definition}[Classification of States of a Markov Chain][8.4]
+    \hlt{Accessible}: state $j$ is said to be accessible from state $i$ if for some integer $n \geq 0$, $P_{ij}^n > 0$.
+    \\Comment: accessible means a Markov chain started at state $i$ can go to state $j$, regardless of how many steps it will take.
+
+    \phantomsection\req{communicate}\hlt{Communicate}: two states $i$ and $j$, each accessible to each other, are said to communicate and we write
+    \[i \leftrightarrow j\]
+    Communication has 3 properties:
+    \begin{enumerate}[label=\roman*)]
+        \item Reflexivity: $i \leftrightarrow i$
+        \item Symmetry: if $i \leftrightarrow j$, then $j \leftrightarrow i$
+        \item Transitivity: if $i \leftrightarrow j$ and $j \leftrightarrow k$, then $i \leftrightarrow k$
+    \end{enumerate}
+
+    \phantomsection\req{irreducible}\hlt{Irreducible}: we say that the Markov chain is irreducible if the communication relation induces only one class, that is, all states communicate with each other.
+\end{definition}
+
+\begin{exercise}[][\relax]
+    Prove the transitivity property.
+\end{exercise}
+
+\begin{example}[Communicating Classes][\relax]
+    \[\mathbb{P} = \begin{pmatrix}
+        \color{blue!55!black}\frac12 & \color{blue!55!black}\frac12 & 0 & 0 & 0\\[2pt]
+        \color{blue!55!black}\frac14 & \color{blue!55!black}\frac34 & 0 & 0 & 0\\[2pt]
+        0 & 0 & \color{red!70!black}0 & \color{red!70!black}1 & \color{red!70!black}0\\[2pt]
+        0 & 0 & \color{red!70!black}\frac12 & \color{red!70!black}0 & \color{red!70!black}\frac12\\[2pt]
+        0 & 0 & \color{red!70!black}0 & \color{red!70!black}1 & \color{red!70!black}0
+    \end{pmatrix} = \begin{pmatrix}
+        \color{blue!55!black}\mathbb{P}_1 & 0\\
+        0 & \color{red!70!black}\mathbb{P}_2
+    \end{pmatrix}\]
+    \begin{enumerate}
+        \item This Markov chain is NOT irreducible, because not all states communicate with each other (e.g.\ there is no way the Markov chain can go to state 0 starting at state 4).
+        \item This Markov chain has 2 classes: the states $\left\{0, 1\right\}$ form one class, and the states $\left\{2, 3, 4\right\}$ form another class.
+        \\(Within one class, states communicate with each other; between classes, states do not communicate.)
+    \end{enumerate}
+\end{example}
+
+\heading{Period of a state}
+The \hlt{period} of state $i$, written $d(i)$, is the greatest common divisor (g.c.d.) of all integers $n \geq 1$ for which $P_{ii}^n > 0$. If $P_{ii}^n = 0$ for all $n \geq 1$, define $d(i) = 0$.
+
+\begin{example}[Period][\relax]
+    \[\mathbb{P} = \begin{pmatrix} 0 & 1 & 0\\ 0 & 0 & 1\\ 1 & 0 & 0\end{pmatrix}, \qquad
+    \mathbb{P}^2 = \mathbb{P} \times \mathbb{P} = \begin{pmatrix} 0 & 0 & 1\\ 1 & 0 & 0\\ 0 & 1 & 0\end{pmatrix}, \qquad
+    \mathbb{P}^3 = \mathbb{P} \times \mathbb{P} \times \mathbb{P} = \begin{pmatrix} 1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\end{pmatrix}\]
+    In 3 steps, each state goes back to itself, so $d(i) = 3$ for every state.
+\end{example}
+
+\subsection{Section 8.5 Recurrence}
+
+\begin{definition}[First Passage Probability][8.5.1]
+    For any fixed $i$ and $j$, we define for each integer $n \geq 1$
+    \[f_{ij}^n = P(X_n = j,\ X_v \neq j,\ v = 1, 2, \dots, n-1 \mid X_0 = i)\]
+    $f_{ij}^n$ is the probability of \hlt{first} passage from state $i$ to state $j$ at the $n$-th transition:
+    \[f_{ij}^n = P(\underbrace{X_n = j}_{\substack{\color{red!70!black}\text{reaches state } j\\ \color{red!70!black}\text{in $n$ steps}}},\ \underbrace{X_v \neq j,\ v = 1, 2, \dots, n-1}_{\substack{\color{green!50!black}\text{never touches state } j\\ \color{green!50!black}\text{at steps } 1, 2, \dots, n-1}} \mid \underbrace{X_0 = i}_{\substack{\color{blue!55!black}\text{starts at}\\ \color{blue!55!black}\text{state } i}})\]
+    In particular, we define $f_{ij}^0 = 0$ for all $i$ and $j$. Note that
+    \[P_{ij}^0 = \begin{cases} 1 & i = j\\ 0 & i \neq j\end{cases}\]
+\end{definition}
+E.g.\ $f_{04}^3$ is the probability that the Markov chain starts at state 0 and reaches state 4 at the 3rd step, but never touches state 4 in transitions 1 and 2.

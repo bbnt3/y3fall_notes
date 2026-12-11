@@ -2,7 +2,7 @@
 
 \newlecture[Weak Convergence, Skorokhod and Portmanteau]
 
-\begin{definition}[Weak Convergence / Convergence in Distribution][7.1]
+\begin{definition}[Weak Convergence / Convergence in Distribution][7.1]\req{d7.1}
     A sequence of probability distributions $\mu_n$ with corresponding cumulative distribution functions $F_n$ converges weakly (in distribution) to a probability distribution $\mu$ with CDF $F$ if for all continuity points $x$ of $F$
     \[\lim_{n\to\infty} F_n(x) = F(x)\]
     and it is denoted by $X_n \overset{D}{\longrightarrow} X$ if $X_n \sim F_n$ and $X \sim F$, or $F_n \Rightarrow F$, or $\mu_n \Rightarrow \mu$.
@@ -21,7 +21,7 @@ Notes:
     \[X \overset{D}{\longrightarrow} Y \quad \text{but} \quad Y = 1 - X\]
 \end{example}
 
-\begin{theorem}[Scheff\'e's Theorem][7.1.1]
+\begin{theorem}[Scheff\'e's Theorem][7.1.1]\req{t7.1.1}
     Let $X_n$ each have density $f_n$ and $X$ have density $f$. Then if $f_n(x) \to f(x)$ for all $x \in \R$,
     \[X_n \overset{D}{\longrightarrow} X\]
     Note:
@@ -53,7 +53,7 @@ Notes:
     \end{proof}
 \end{theorem}
 
-\begin{theorem}[Skorokhod Representation][7.2]
+\begin{theorem}[Skorokhod Representation][7.2]\req{t7.2}
     If $F_n \Rightarrow F$ (which means for any RV $X_n \sim F_n$, $X_n \overset{D}{\longrightarrow} X$, where $X \sim F$), there exist an $\Omega$ and corresponding $P$ along with random variables $Y_1, \dots, Y_n, \dots$ defined on $\Omega$, such that $Y_n \sim F_n$, $Y \sim F$ and $Y_n \overset{a.s.}{\longrightarrow} Y$.
 \end{theorem}
 Note: $F_n \Rightarrow F$ means
@@ -81,7 +81,7 @@ Note: $F_n \Rightarrow F$ means
     $Y_n$ and $Y$ is the example.
 \end{proof}
 
-\begin{theorem}[Portmanteau Lemma][7.3]
+\begin{theorem}[Portmanteau Lemma][7.3]\req{t7.3}
     $F_n \Rightarrow F$ \underline{if and only if} for all bounded and continuous $h: \R \to \R$, when $X_n \sim F_n$ and $X \sim F$, then
     \[Eh(X_n) \to Eh(X)\]
 \end{theorem}

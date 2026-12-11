@@ -2,7 +2,7 @@
 
 \newlecture[Weak and Strong Law of Large Numbers]
 
-\begin{theorem}[Basic WLLN][6.1]
+\begin{theorem}[Basic WLLN][6.1]\req{t6.1}
     Let $X_1, X_2, \dots$ be independent. For all $i$, suppose $EX_i = \mu$ and $\Var(X_i) \leq \sigma^2 < \infty$. Define $S_n = \sum_{i=1}^n X_i$, then
     \[\bar{X}_n = \frac{1}{n}S_n \overset{P}{\longrightarrow} \mu\]
     \begin{proof}
@@ -26,7 +26,7 @@
 \end{tikzpicture}
 \end{center}
 
-\begin{theorem}[Uncorrelated WLLN][6.1.1]
+\begin{theorem}[Uncorrelated WLLN][6.1.1]\req{t6.1.1}
     If $X_1, X_2, \dots$ are \underline{uncorrelated} with $EX_i = \mu$ and $\Var(X_i) \leq \sigma^2 < \infty$,
     \[\bar{X}_n \overset{P}{\longrightarrow} \mu\]
     (Replace ``independent'' by ``uncorrelated''.)
@@ -53,14 +53,14 @@
     \[E[(\bar{X}_n - \mu)^2] \to 0 \Rightarrow \bar{X}_n \overset{P}{\longrightarrow} \mu\]
 \end{exercise}
 
-\begin{theorem}[$L^1$ version WLLN][6.1.2]
+\begin{theorem}[$L^1$ version WLLN][6.1.2]\req{t6.1.2}
     If $X_1, \dots, X_n$ are i.i.d.\ with $E|X_i| < \infty$ and $EX_i = \mu$, then
     \[\bar{X}_n \overset{P}{\longrightarrow} \mu\]
     (For this version, we dropped $\Var(X_i) = \sigma^2 < \infty$; we only require $E|X_i| < \infty$, and we have the same conclusion.)
     \\Proof is not required.
 \end{theorem}
 
-\begin{theorem}[Strong Law of Large Numbers][6.2]
+\begin{theorem}[Strong Law of Large Numbers][6.2]\req{t6.2}
     If $X_1, X_2, \dots$ are i.i.d.\ with $E|X_i| < \infty$ and $EX_i = \mu$, then
     \[\bar{X}_n = \frac{1}{n}\sum_{i=1}^n X_i \overset{a.s.}{\longrightarrow} \mu\]
     The SLLN is the strongest, in a way that it requires the \underline{fewest} conditions:
@@ -84,7 +84,7 @@
 \end{tabular}
 \end{center}
 
-\begin{theorem}[A weaker version of SLLN][6.2.1]
+\begin{theorem}[A weaker version of SLLN][6.2.1]\req{t6.2.1}
     Let $X_1, X_2, \dots$ be independent, and for all $i$, suppose $E(X_i) = \mu$ and $E(X_i - \mu)^4 \leq a < \infty$. Then,
     \[\bar{X}_n = \frac{1}{n}\sum_{i=1}^n X_i \overset{a.s.}{\longrightarrow} \mu\]
     (The 4th moment condition is only required for proving the SLLN in this course!)

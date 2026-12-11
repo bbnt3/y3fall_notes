@@ -66,12 +66,12 @@ Comment: time homogeneity means ``transition time-shift invariant'':
 \subsection{Section 8.3 Discrete Time Markov Chain}
 Both state space and index space are discrete ``Markov process''.
 
-\begin{definition}[Discrete Time Markov Chain][8.3]
+\begin{definition}[Discrete Time Markov Chain][8.3]\req{d8.3}
     A discrete time Markov chain $\left\{X_n, n \in T\right\}$ is a Markov process whose state space is a countable or finite set, and whose index set $T = \left\{0, 1, 2, \dots\right\}$.
 \end{definition}
 Note: we usually label the state space of the process by the non-negative integers $(0, 1, 2, \dots)$ and speak of $X_n = i$ as ``$X_n$ being in state $i$''.
 
-\begin{definition}[Transition Probability][8.3.1]
+\begin{definition}[Transition Probability][8.3.1]\req{d8.3.1}
     The probability of $X_n$ being in state $j$ given $X_m$ being in state $i$ is denoted as
     \[P_{i,j}^{m,n} = P(X_n = j \mid X_m = i), \quad n > m\]
     This is called the transition probability.
@@ -168,7 +168,7 @@ When the discrete time Markov chain has the time homogeneity property, then the 
     \end{pmatrix}\]
 \end{example}
 
-\begin{theorem}[The Chapman-Kolmogorov Theorem][8.3.5]
+\begin{theorem}[The Chapman-Kolmogorov Theorem][8.3.5]\req{t8.3.5}
     If the one-step transition probability matrix of a Markov chain is $\mathbb{P} = (P_{ij})_{i,j}$, then the $n$-step transition probability
     \[P_{ij}^n = \sum_{k=0}^\infty P_{ik}^r\cdot P_{kj}^s\]
     for any fixed pair of non-negative integers $r$ and $s$ such that $r + s = n$.
