@@ -1,6 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1795128669.8742 "main.tex" "build/main.pdf" "main" 1795128672.03323 0
+["pdflatex"] 1797367845.87694 "/Users/Bonnie/Desktop/y3fall_notes/CHE374/main.tex" "main.pdf" "main" 1797367848.60197 0
   "../template/preamble.tex" 1791217002.22348 7297 0fd95ed11559886728354c86763c30db ""
+  "/Users/Bonnie/Desktop/y3fall_notes/CHE374/main.tex" 1795128667.04794 2767 3b90106b3f2364a4c5239f2ac8736440 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1202520719 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1202520719 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
@@ -224,9 +225,9 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1771962573 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1741450574 3345740 46b66fdb0378f7bf5921b5eabf1762b8 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "build/main.aux" 1795128671.89153 5309 446f70f820c850d237cfd5f9eb3f66ae "pdflatex"
-  "build/main.out" 1795128671.89226 9944 284af633cbb9283a87ab007c2c78e3e1 "pdflatex"
-  "build/main.toc" 1795128671.89256 3383 8093b1a8a7e03351151cd309a9e9cf40 "pdflatex"
+  "build/main.aux" 1797367848.45799 5309 446f70f820c850d237cfd5f9eb3f66ae "pdflatex"
+  "build/main.out" 1797367848.45893 9944 284af633cbb9283a87ab007c2c78e3e1 "pdflatex"
+  "build/main.toc" 1797367848.45917 3383 8093b1a8a7e03351151cd309a9e9cf40 "pdflatex"
   "entries/week01.tex" 1791821542.75341 14388 68443d1aeab54396ab8dbcde648ebaee ""
   "entries/week02.tex" 1791821542.754 28206 98a94a359b30ce5141009f0ff3f29485 ""
   "entries/week03.tex" 1791824554.21671 13704 cf3ee50169d4e2a60ef63595aa78af1d ""
@@ -255,6 +256,6 @@
   "build/main.aux"
   "build/main.log"
   "build/main.out"
-  "build/main.pdf"
   "build/main.toc"
+  "main.pdf"
   (rewritten before read)
